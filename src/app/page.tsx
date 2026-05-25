@@ -8,7 +8,9 @@ import { ResumeCard } from "@/components/resume-card";
 import { SkillsSection } from "@/components/skills-sections";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
+import { CalendarDays, Mail } from "lucide-react";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
@@ -33,24 +35,36 @@ export default function Page() {
                 text={DATA.description}
               />
               <BlurFade delay={BLUR_FADE_DELAY * 1.5}>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-sm text-muted-foreground">
-                  <Link
-                    href={`mailto:${DATA.contact.email}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-foreground"
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <Button
+                    asChild
+                    className="group gap-2 transition-transform duration-200 hover:-translate-y-0.5"
                   >
-                    {DATA.contact.email}
-                  </Link>
-                  <span className="hidden sm:inline">•</span>
-                  <Link
-                    href={`tel:${DATA.contact.tel.replace(/\s+/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-foreground"
+                    <Link
+                      href="https://cal.com/vaijnath-patil-w0pmwt/intro-call"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="relative inline-flex h-4 w-4 overflow-hidden">
+                        <CalendarDays className="size-4 transition-transform duration-300 group-hover:-translate-y-4" />
+                        <CalendarDays className="size-4 absolute left-0 top-4 transition-transform duration-300 group-hover:-translate-y-4" />
+                      </span>
+                      Book an intro call
+                    </Link>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    asChild
+                    className="group gap-2 transition-transform duration-200 hover:-translate-y-0.5"
                   >
-                    {DATA.contact.tel}
-                  </Link>
+                    <Link href="mailto:vaijuwalker111@gmail.com">
+                      <span className="relative inline-flex h-4 w-4 overflow-hidden">
+                        <Mail className="size-4 transition-transform duration-300 group-hover:-translate-y-4" />
+                        <Mail className="size-4 absolute left-0 top-4 transition-transform duration-300 group-hover:-translate-y-4" />
+                      </span>
+                      Send an email
+                    </Link>
+                  </Button>
                 </div>
               </BlurFade>
             </div>
