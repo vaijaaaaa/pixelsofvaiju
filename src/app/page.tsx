@@ -1,4 +1,5 @@
 import { CodingProfileCard } from "@/components/coding-profiles";
+import { GithubHeatmap } from "@/components/github-heatmap";
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
@@ -146,6 +147,15 @@ export default function Page() {
           ))}
         </div>
       </section>
+
+      <section id="github-heatmap">
+        <div className="flex min-h-0 flex-col gap-y-3">
+          <BlurFade delay={BLUR_FADE_DELAY * 8.5}>
+            <GithubHeatmap />
+          </BlurFade>
+        </div>
+      </section>
+
       <section id="skills">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
