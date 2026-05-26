@@ -11,8 +11,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 import { CalendarDays, Mail } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -78,15 +78,48 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="about">
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h2 className="text-xl font-bold">About</h2>
-        </BlurFade>
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
-            {DATA.summary}
-          </Markdown>
-        </BlurFade>
+      <section id="books">
+        <div className="flex min-h-0 flex-col gap-y-3">
+          <BlurFade delay={BLUR_FADE_DELAY * 3}>
+            <h2 className="text-xl font-bold">Books</h2>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 4}>
+            <Link
+              href="https://www.baseten.co/inference-engineering/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group"
+              aria-label="Inference Engineering by Philip Kiely"
+            >
+              <div className="flex items-center justify-between gap-4 rounded-lg border bg-card p-4 text-card-foreground transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg">
+                <div className="flex items-center gap-4">
+                  <Image
+                    src="/inference-engineering.avif"
+                    alt="Inference Engineering book cover"
+                    width={128}
+                    height={192}
+                    className="h-24 w-16 rounded-md border object-cover"
+                  />
+                  <div className="flex flex-col">
+                    <span className="text-sm font-semibold">
+                      Inference Engineering
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      Philip Kiely
+                    </span>
+                    <span className="mt-2 text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+                      View book
+                    </span>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs text-muted-foreground">
+                  <span className="h-2 w-2 rounded-full bg-orange-400 animate-pulse" />
+                  Currently Reading
+                </span>
+              </div>
+            </Link>
+          </BlurFade>
+        </div>
       </section>
       
       <section id="experience">
