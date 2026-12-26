@@ -126,9 +126,12 @@
           )
           right / 1px 100% no-repeat;
     }
-    .dots {
-      background: radial-gradient(hsl(var(--border)) 1px, transparent 1.5px)
-        center / 8px 8px;
+    /* Fades the banner's edges into the page. */
+    .scene {
+      mask-image:
+        linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+        linear-gradient(transparent, #000 14%, #000 95%, transparent);
+      mask-composite: intersect;
     }
     /* Double edge used around the photo, logos and project screens. */
     .frame {
