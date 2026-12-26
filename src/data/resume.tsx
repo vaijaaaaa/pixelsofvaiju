@@ -1,5 +1,5 @@
 export const DATA = {
-  name: "Vaiju Patil",
+  name: "Vaijnath Patil",
   url: "https://vaijutech.vercel.app",
   role: "Software Engineer",
   location: "Bengaluru, India",
