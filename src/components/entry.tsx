@@ -11,12 +11,13 @@ export interface EntryProps {
   href?: string;
   details?: string[];
   source?: string;
-  defaultOpen?: boolean;
+  /** Show the details in full, with nothing to click. */
+  expanded?: boolean;
 }
 
-/** One dated row. Expands when it has details; works without JavaScript. */
+/** One dated row. Details open on click, or always show when `expanded`. */
 export function Entry(props: EntryProps) {
-  const { details, source, defaultOpen } = props;
+  const { details, source, expanded } = props;
 
   if (!details) {
     return (
@@ -26,8 +27,41 @@ export function Entry(props: EntryProps) {
     );
   }
 
+  const list = (
+    <ul className="list-disc space-y-1.5 pb-4 pl-7 pr-4 pt-1 text-[15px] leading-6 text-foreground/85 marker:text-muted-foreground">
+      {details.map((line) => (
+        <li key={line}>
+          {line}
+        </li>
+      ))}
+      {source && (
+        <li>
+          <a
+            href={source}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            Source code
+          </a>
+        </li>
+      )}
+    </ul>
+  );
+
+  if (expanded) {
+    return (
+      <div>
+        <div className="flex items-center gap-3 px-3 py-3.5">
+          <Summary {...props} />
+        </div>
+        {list}
+      </div>
+    );
+  }
+
   return (
-    <details className="entry group" open={defaultOpen}>
+    <details className="entry group">
       <summary className="relative m-1 flex cursor-pointer items-center gap-3 rounded-md px-2 py-2.5 pr-9 transition-colors hover:bg-card">
         <Summary {...props} />
         <ChevronDown
@@ -35,25 +69,7 @@ export function Entry(props: EntryProps) {
           className="absolute right-2 top-3.5 size-4 text-muted-foreground transition-transform group-open:rotate-180"
         />
       </summary>
-      <ul className="list-disc space-y-1.5 pb-4 pl-7 pr-4 pt-1 text-[15px] leading-6 text-foreground/85 marker:text-muted-foreground">
-        {details.map((line) => (
-          <li key={line}>
-            {line}
-          </li>
-        ))}
-        {source && (
-          <li>
-            <a
-              href={source}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              Source code
-            </a>
-          </li>
-        )}
-      </ul>
+      {list}
     </details>
   );
 }

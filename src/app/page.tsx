@@ -93,7 +93,7 @@ export default function Page() {
       </div>
 
       <Section id="experience" title="Experience">
-        <Entries items={DATA.experience} defaultOpen />
+        <Entries items={DATA.experience} expanded />
       </Section>
 
       <Section id="projects" title="Projects">
@@ -177,15 +177,15 @@ function ContactButtons({ className }: { className: string }) {
 
 function Entries({
   items,
-  defaultOpen,
+  expanded,
 }: {
   items: EntryProps[];
-  defaultOpen?: boolean;
+  expanded?: boolean;
 }) {
   return (
     <div className="divide-y divide-dashed">
       {items.map((item) => (
-        <Entry key={item.title} {...item} defaultOpen={defaultOpen} />
+        <Entry key={item.title} {...item} expanded={expanded} />
       ))}
     </div>
   );
