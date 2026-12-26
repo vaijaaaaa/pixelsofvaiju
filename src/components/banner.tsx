@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { SCENES } from "@/lib/scenes";
 import { COLS, ROWS, type Scene } from "@/lib/scenes/kit";
 import { useTheme } from "next-themes";
@@ -77,12 +76,11 @@ export function Banner() {
             type="button"
             aria-pressed={id === picked}
             onClick={() => pick(id)}
-            className={cn(
-              "h-8 rounded-md px-2.5 text-sm transition-colors",
+            className={`h-8 rounded-md px-2.5 text-sm transition-colors ${
               id === picked
                 ? "bg-accent text-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
             {name}
           </button>
@@ -144,28 +142,28 @@ function weave(land: Uint8ClampedArray, scale: number) {
   canvas.width = WIDTH * scale;
   canvas.height = HEIGHT * scale;
   const context = canvas.getContext("2d")!;
+  const image = context.createImageData(canvas.width, canvas.height);
+  // Whole pixels at once: thousands of fillRect calls are slow on phones.
+  const pixels = new Uint32Array(image.data.buffer);
   const size = CELL * scale;
 
-  for (let y = 0; y < ROWS; y++) {
-    for (let x = 0; x < COLS; x++) {
-      const i = (y * COLS + x) * 4;
+  for (let y = 0; y < canvas.height; y++) {
+    const row = Math.floor(y / size);
+    const underRow = y % size >= size - scale;
+    for (let x = 0; x < canvas.width; x++) {
+      const column = Math.floor(x / size);
+      const besideColumn = x % size >= size - scale;
+      if (!underRow && !besideColumn) continue;
+
+      const i = (row * COLS + column) * 4;
       const solid = land[i + 3] > 0;
       const grass = solid && land[i + 1] > land[i];
-      context.fillStyle = `rgb(8 6 12 / ${solid ? 0.42 : 0.1})`;
-      if (grass) {
-        context.fillRect((x + 1) * size - scale, y * size, scale, size);
-      } else {
-        context.fillRect(x * size, (y + 1) * size - scale, size, scale);
-        if (solid && (x + y * 2) % 4 === 0) {
-          context.fillRect(
-            (x + 1) * size - scale,
-            y * size,
-            scale,
-            size - scale,
-          );
-        }
-      }
+      const gap = grass
+        ? besideColumn
+        : underRow || (solid && (column + row * 2) % 4 === 0);
+      if (gap) pixels[y * canvas.width + x] = solid ? 0x6b0c0608 : 0x1a0c0608;
     }
   }
+  context.putImageData(image, 0, 0);
   return canvas;
 }

@@ -139,13 +139,31 @@
     }
   }
 
-  /* Reversed row, so narrow screens start at the latest weeks. Kept outside
-     @layer: Tailwind would drop the library's class name as unused. */
-  .heatmap .react-activity-calendar__scroll-container {
-    @apply flex flex-row-reverse;
+  /* Heatmap shades, for the chart's paths and the legend's squares. */
+  .level-0 {
+    fill: var(--level-0);
+    stroke: var(--level-0);
+    background: var(--level-0);
   }
-  .heatmap .react-activity-calendar__scroll-container svg {
-    @apply shrink-0;
+  .level-1 {
+    fill: var(--level-1);
+    stroke: var(--level-1);
+    background: var(--level-1);
+  }
+  .level-2 {
+    fill: var(--level-2);
+    stroke: var(--level-2);
+    background: var(--level-2);
+  }
+  .level-3 {
+    fill: var(--level-3);
+    stroke: var(--level-3);
+    background: var(--level-3);
+  }
+  .level-4 {
+    fill: var(--level-4);
+    stroke: var(--level-4);
+    background: var(--level-4);
   }
 
   /* Expanding rows animate where the browser supports it. */

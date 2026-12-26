@@ -9,7 +9,7 @@ export const DATA = {
     "Hey, I'm Vaijnath, a software engineer who loves building things and helping people. I break things, learn fast and get things done.",
     "I currently work at Dom Ventas, building VentaWiz. Away from the keyboard it's history, football and great books.",
   ],
-  avatarUrl: "/me.png",
+  avatarUrl: "/me.webp",
   resumeUrl:
     "https://drive.google.com/file/d/1-wERbBDSRoxd4ZukJ5nx6fL_MKevszAJ/view?usp=sharing",
   skills: [

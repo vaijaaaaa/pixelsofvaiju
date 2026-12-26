@@ -62,3 +62,6 @@ export const TECH_ICONS: Record<string, IconType> = {
   Vite: SiVite,
   Zustand: GiBearFace,
 };
+
+/** The logo's id in /tech-icons.svg. */
+export const iconId = (name: string) => name.replace(/\W/g, "-");

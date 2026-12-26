@@ -1,6 +1,7 @@
+import hampi from "./hampi";
 import type { MakeScene } from "./kit";
 
-/** Banner scenes in tab order; the first is the default. Each loads when picked. */
+/** Banner scenes in tab order; the first is the default. The rest load when picked. */
 export const SCENES: {
   id: string;
   name: string;
@@ -11,7 +12,7 @@ export const SCENES: {
     id: "hampi",
     name: "Hampi",
     alt: "The Virupaksha temple tower in Hampi among boulder hills, with the stone chariot by the river",
-    load: () => import("./hampi"),
+    load: () => Promise.resolve({ default: hampi }),
   },
   {
     id: "chariot",
