@@ -1,22 +1,19 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
+import { ThemeButton } from "@/components/theme-button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
-import { useTheme } from "next-themes";
 
+/** Icons and classes come from the server; only the click runs in the browser. */
 export function ModeToggle() {
-  const { theme, setTheme } = useTheme();
-
   return (
-    <Button
-      variant="ghost"
-      type="button"
-      size="icon"
-      className="px-2"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+    <ThemeButton
+      className={cn(
+        buttonVariants({ variant: "ghost", size: "icon" }),
+        "size-8 rounded-md text-muted-foreground",
+      )}
     >
-      <SunIcon className="h-[1.2rem] w-[1.2rem] text-neutral-800 dark:hidden dark:text-neutral-200" />
-      <MoonIcon className="hidden h-[1.2rem] w-[1.2rem] text-neutral-800 dark:block dark:text-neutral-200" />
-    </Button>
+      <SunIcon className="size-4 dark:hidden" />
+      <MoonIcon className="hidden size-4 dark:block" />
+    </ThemeButton>
   );
 }
