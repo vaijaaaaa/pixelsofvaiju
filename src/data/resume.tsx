@@ -58,7 +58,8 @@ export const DATA = {
       period: "Apr 2026 – Present",
       details: [
         "Building VentaWiz, a SaaS platform for selling on online marketplaces. It brings orders, ads, stock, fees and settlements from Amazon, Noon, Otto, Walmart, Shopify and more into one place, built for the future of AI e-commerce.",
-        "Working on UI design, system design and data pipelines with Dagster.",
+        "Built Dagster pipelines that update stock on eight marketplaces every hour, send Shopify, TikTok and Walmart orders to Amazon for delivery, and push the tracking back to each store.",
+        "Designed the spreadsheet-style grid behind the ad campaign planner and price sheets, with inline editing and Excel export.",
       ],
     },
     {
