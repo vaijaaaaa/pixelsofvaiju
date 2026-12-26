@@ -3,6 +3,7 @@ import Image from "next/image";
 
 export interface EntryProps {
   title: string;
+  current?: boolean;
   subtitle: string;
   location: string;
   period: string;
@@ -59,6 +60,7 @@ export function Entry(props: EntryProps) {
 
 function Summary({
   title,
+  current,
   subtitle,
   location,
   period,
@@ -92,6 +94,13 @@ function Summary({
               </a>
             ) : (
               title
+            )}
+            {current && " "}
+            {current && (
+              <span className="ml-1 inline-flex items-center gap-1.5 rounded-md border px-1.5 align-[2px] text-xs font-medium leading-[18px] text-muted-foreground">
+                <span className="size-1.5 rounded-full bg-green-600 dark:bg-green-500" />
+                Current
+              </span>
             )}
           </h3>
           <p className="text-sm text-muted-foreground">{subtitle}</p>

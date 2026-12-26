@@ -7,7 +7,7 @@ export const DATA = {
     "Software engineer in Bengaluru. I love building things and helping people.",
   summary: [
     "Hey, I'm Vaiju, a software engineer who loves building things and helping people. I break things, learn fast and get things done.",
-    "I'm currently interning at Dom Ventas, building VentaWiz. Away from the keyboard it's history, football and great books.",
+    "I currently work at Dom Ventas, building VentaWiz. Away from the keyboard it's history, football and great books.",
   ],
   avatarUrl: "/me.png",
   resumeUrl:
@@ -52,7 +52,8 @@ export const DATA = {
   experience: [
     {
       title: "Dom Ventas",
-      subtitle: "Software Engineer Intern",
+      current: true,
+      subtitle: "Software Engineer",
       location: "Bengaluru",
       logoUrl: "/domventas.png",
       period: "Apr 2026 – Present",
