@@ -57,9 +57,7 @@ export const DATA = {
       logoUrl: "/domventas.png",
       period: "Apr 2026 – Present",
       details: [
-        "Helping build VentaWiz, a SaaS platform for selling on online marketplaces. It brings orders, ads, stock, fees and settlements from Amazon, Noon, Otto, Walmart, Shopify and more into one place, so sellers can see their real profit on each product.",
-        "Building features for ads, pricing, auto ordering, shipping labels and tickets, and speeding up slow pages and queries.",
-        "Working across the stack: React and TypeScript on the frontend, FastAPI and PostgreSQL on the backend, and Dagster for the data pipelines.",
+        "Building VentaWiz, a SaaS platform for selling on online marketplaces. It brings orders, ads, stock, fees and settlements from Amazon, Noon, Otto, Walmart, Shopify and more into one place, built for the future of AI e-commerce.",
       ],
     },
     {
