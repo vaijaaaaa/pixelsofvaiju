@@ -1,6 +1,6 @@
+import { Banner } from "@/components/banner";
 import { Entry, type EntryProps } from "@/components/entry";
 import { GithubHeatmap } from "@/components/github-heatmap";
-import { HampiBanner } from "@/components/hampi-banner";
 import { Icons } from "@/components/icons";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Projects } from "@/components/projects";
@@ -58,7 +58,7 @@ export default function Page() {
   return (
     <main>
       <div className="p-3">
-        <HampiBanner />
+        <Banner />
       </div>
 
       <header className="rule flex gap-3 p-3">
