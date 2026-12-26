@@ -13,13 +13,44 @@ import { SiCodechef, SiGeeksforgeeks, SiLeetcode } from "react-icons/si";
 
 const { contact, reading } = DATA;
 
+// Brand colours for hover, lightened or darkened where one theme would hide them.
 const socials = [
-  { name: "GitHub", url: contact.github, icon: Icons.github },
-  { name: "X", url: contact.x, icon: Icons.x },
-  { name: "LinkedIn", url: contact.linkedin, icon: Icons.linkedin },
-  { name: "LeetCode", url: contact.leetcode, icon: SiLeetcode },
-  { name: "CodeChef", url: contact.codechef, icon: SiCodechef },
-  { name: "GeeksforGeeks", url: contact.geeksforgeeks, icon: SiGeeksforgeeks },
+  {
+    name: "GitHub",
+    url: contact.github,
+    icon: Icons.github,
+    brand: "[--brand:#181717] dark:[--brand:#ffffff]",
+  },
+  {
+    name: "X",
+    url: contact.x,
+    icon: Icons.x,
+    brand: "[--brand:#000000] dark:[--brand:#ffffff]",
+  },
+  {
+    name: "LinkedIn",
+    url: contact.linkedin,
+    icon: Icons.linkedin,
+    brand: "[--brand:#0a66c2] dark:[--brand:#4da3f5]",
+  },
+  {
+    name: "LeetCode",
+    url: contact.leetcode,
+    icon: SiLeetcode,
+    brand: "[--brand:#a86400] dark:[--brand:#ffa116]",
+  },
+  {
+    name: "CodeChef",
+    url: contact.codechef,
+    icon: SiCodechef,
+    brand: "[--brand:#5b4638] dark:[--brand:#d0a27c]",
+  },
+  {
+    name: "GeeksforGeeks",
+    url: contact.geeksforgeeks,
+    icon: SiGeeksforgeeks,
+    brand: "[--brand:#2f8d46] dark:[--brand:#3fb862]",
+  },
 ];
 
 export default function Page() {
@@ -72,15 +103,18 @@ export default function Page() {
         </div>
         <ContactButtons className="mt-5" />
         <ul className="mt-5 flex flex-wrap gap-2">
-          {socials.map(({ name, url, icon: Icon }) => (
+          {socials.map(({ name, url, icon: Icon, brand }) => (
             <li key={name}>
               <a
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-secondary px-2 py-1 text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent"
+                className={`group inline-flex items-center gap-2 rounded-md bg-secondary px-2 py-1 text-sm font-medium text-secondary-foreground transition-colors hover:bg-[color-mix(in_srgb,var(--brand)_18%,hsl(var(--secondary)))] hover:text-foreground ${brand}`}
               >
-                <Icon aria-hidden="true" className="size-4 fill-current" />
+                <Icon
+                  aria-hidden="true"
+                  className="size-4 fill-current transition-colors group-hover:text-[var(--brand)] group-focus-visible:text-[var(--brand)]"
+                />
                 {name}
               </a>
             </li>
