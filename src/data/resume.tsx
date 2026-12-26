@@ -6,7 +6,7 @@ export const DATA = {
   description:
     "Software engineer in Bengaluru. I love building things and helping people.",
   summary: [
-    "Hey, I'm Vaiju, a software engineer who loves building things and helping people. I break things, learn fast and get things done.",
+    "Hey, I'm Vaijnath, a software engineer who loves building things and helping people. I break things, learn fast and get things done.",
     "I currently work at Dom Ventas, building VentaWiz. Away from the keyboard it's history, football and great books.",
   ],
   avatarUrl: "/me.png",
