@@ -1,10 +1,9 @@
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { Instrument_Sans as FontSans } from "next/font/google";
 import "./globals.css";
 
 const fontSans = FontSans({
@@ -57,15 +56,15 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
+          "min-h-screen overflow-x-clip bg-background font-sans antialiased",
           fontSans.variable
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            {children}
+        <ThemeProvider attribute="class" defaultTheme="dark">
+          <div className="mx-2 min-h-screen max-w-[704px] border-x pb-16 min-[728px]:mx-auto">
             <Navbar />
-          </TooltipProvider>
+            {children}
+          </div>
         </ThemeProvider>
       </body>
     </html>
