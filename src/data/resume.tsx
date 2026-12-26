@@ -7,7 +7,7 @@ export const DATA = {
     "Software engineer in Bengaluru. I love building things and helping people.",
   summary: [
     "Hey, I'm Vaiju, a software engineer who loves building things and helping people. I break things, learn fast and get things done.",
-    "I'm currently interning at BroadWing Labs. Away from the keyboard it's history, football and great books.",
+    "I'm currently interning at Dom Ventas, building VentaWiz. Away from the keyboard it's history, football and great books.",
   ],
   avatarUrl: "/me.png",
   resumeUrl:
@@ -51,11 +51,16 @@ export const DATA = {
   },
   experience: [
     {
-      title: "BroadWing Labs",
+      title: "Dom Ventas",
       subtitle: "Software Engineer Intern",
       location: "Bengaluru",
-      logoUrl: "/broadwinglabs.jpg",
+      logoUrl: "/domventas.png",
       period: "Apr 2026 – Present",
+      details: [
+        "Helping build VentaWiz, a SaaS platform for selling on online marketplaces. It brings orders, ads, stock, fees and settlements from Amazon, Noon, Otto, Walmart, Shopify and more into one place, so sellers can see their real profit on each product.",
+        "Building features for ads, pricing, auto ordering, shipping labels and tickets, and speeding up slow pages and queries.",
+        "Working across the stack: React and TypeScript on the frontend, FastAPI and PostgreSQL on the backend, and Dagster for the data pipelines.",
+      ],
     },
     {
       title: "InfoTechBrains",

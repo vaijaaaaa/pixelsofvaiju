@@ -92,12 +92,12 @@ export default function Page() {
         </div>
       </div>
 
-      <Section id="projects" title="Projects">
-        <Projects projects={DATA.projects} />
-      </Section>
-
       <Section id="experience" title="Experience">
         <Entries items={DATA.experience} defaultOpen />
+      </Section>
+
+      <Section id="projects" title="Projects">
+        <Projects projects={DATA.projects} />
       </Section>
 
       <Section id="skills" title="Skills" className="p-3">

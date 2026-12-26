@@ -1,44 +1,21 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
 import type { Project } from "@/data/resume";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
-
-const FIRST = 4;
 
 export function Projects({ projects }: { projects: Project[] }) {
-  const [all, setAll] = useState(false);
-  const shown = all ? projects : projects.slice(0, FIRST);
-
   return (
-    <>
-      <ul className="grid sm:grid-cols-2">
-        {shown.map((project, i) => (
-          <li
-            key={project.title}
-            className={`border-dashed ${i > 0 ? "border-t" : ""} ${
-              i === 1 ? "sm:border-t-0" : ""
-            } sm:odd:border-r`}
-          >
-            <ProjectCard project={project} />
-          </li>
-        ))}
-      </ul>
-      {projects.length > FIRST && (
-        <div className="rule flex justify-center py-3">
-          <Button
-            size="sm"
-            aria-expanded={all}
-            onClick={() => setAll(!all)}
-            className="text-sm"
-          >
-            {all ? "Show less" : "View all"}
-          </Button>
-        </div>
-      )}
-    </>
+    <ul className="grid sm:grid-cols-2">
+      {projects.map((project, i) => (
+        <li
+          key={project.title}
+          className={`border-dashed ${i > 0 ? "border-t" : ""} ${
+            i === 1 ? "sm:border-t-0" : ""
+          } sm:odd:border-r`}
+        >
+          <ProjectCard project={project} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
