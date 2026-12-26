@@ -87,7 +87,7 @@ export default function draw(dusk: boolean) {
     p(0, 10, GOLD, 1.1);
   };
   const auto = (p: Put, x: number, y: number) => {
-    const q: Put = (dx, dy, c, l) => p(x - dx, y + dy, c, l),
+    const q: Put = (dx, dy, c, l) => p(x + dx, y + dy, c, l),
       yel = [250, 204, 40],
       grn = [40, 132, 74];
     for (let dx = -5; dx <= 4; dx++) {
