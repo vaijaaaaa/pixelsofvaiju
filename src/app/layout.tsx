@@ -1,9 +1,8 @@
-import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Instrument_Sans as FontSans } from "next/font/google";
+import { Figtree as FontSans } from "next/font/google";
 import "./globals.css";
 
 const fontSans = FontSans({
@@ -61,8 +60,7 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="dark">
-          <div className="mx-2 min-h-screen max-w-[704px] border-x pb-16 min-[728px]:mx-auto">
-            <Navbar />
+          <div className="rails mx-2 min-h-screen max-w-[690px] pb-16 min-[714px]:mx-auto">
             {children}
           </div>
         </ThemeProvider>

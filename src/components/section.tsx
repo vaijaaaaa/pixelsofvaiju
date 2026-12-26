@@ -1,29 +1,26 @@
 import { cn } from "@/lib/utils";
 
-/** A ruled band: full-width hairline on top, heading, then content. */
+/** A dashed band with a heading, then the content band below it. */
 export function Section({
   id,
   title,
-  action,
+  note,
   className,
   children,
 }: {
   id: string;
   title: string;
-  action?: React.ReactNode;
+  note?: string;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`}>
-      <div className="rule flex min-h-14 items-center justify-between px-4 sm:px-6">
-        <h2
-          id={`${id}-title`}
-          className="text-lg font-semibold tracking-tight"
-        >
+    <section aria-labelledby={id}>
+      <div className="rule flex h-12 items-center justify-between px-3">
+        <h2 id={id} className="text-lg font-bold">
           {title}
         </h2>
-        {action}
+        {note && <p className="text-sm text-muted-foreground">{note}</p>}
       </div>
       <div className={cn("rule", className)}>{children}</div>
     </section>

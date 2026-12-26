@@ -4,87 +4,84 @@
 
 @layer base {
     :root {
-      --background: 210 25% 98%;
-      --foreground: 218 32% 10%;
+      --background: 0 0% 99%;
+      --foreground: 0 0% 9%;
 
-      --card: 212 26% 95%;
-      --card-foreground: 218 32% 10%;
+      --card: 0 0% 95.5%;
+      --card-foreground: 0 0% 9%;
 
       --popover: 0 0% 100%;
-      --popover-foreground: 218 32% 10%;
+      --popover-foreground: 0 0% 9%;
 
-      --primary: 218 32% 10%;
-      --primary-foreground: 210 25% 98%;
+      --primary: 0 0% 12%;
+      --primary-foreground: 0 0% 98%;
 
-      --secondary: 212 26% 93%;
-      --secondary-foreground: 218 32% 10%;
+      --secondary: 0 0% 95.5%;
+      --secondary-foreground: 0 0% 15%;
 
-      --muted: 212 26% 93%;
-      --muted-foreground: 215 14% 38%;
+      --muted: 0 0% 95.5%;
+      --muted-foreground: 0 0% 40%;
 
-      --accent: 212 26% 93%;
-      --accent-foreground: 217 62% 42%;
+      --accent: 0 0% 92%;
+      --accent-foreground: 0 0% 9%;
 
       --destructive: 0 84.2% 60.2%;
       --destructive-foreground: 0 0% 98%;
 
-      --border: 213 20% 86%;
-      --input: 213 20% 80%;
-      --ring: 217 62% 42%;
+      --border: 0 0% 86%;
+      --input: 0 0% 84%;
+      --ring: 0 0% 45%;
 
-      --radius: 0.5rem;
+      --radius: 0.5625rem;
 
-      /* Star ramp: the banner and the GitHub heatmap share it. */
-      --star-0: #e7ecf3;
-      --star-1: #bcd2f6;
-      --star-2: #82abed;
-      --star-3: #3f74d1;
-      --star-4: #173f8f;
+      /* Heatmap, least to most active. */
+      --level-0: #efefef;
+      --level-1: #d2d2d2;
+      --level-2: #a3a3a3;
+      --level-3: #666666;
+      --level-4: #1c1c1c;
     }
 
     .dark {
-      --background: 0 0% 0%;
-      --foreground: 214 40% 95%;
+      --background: 0 0% 5%;
+      --foreground: 0 0% 92%;
 
-      --card: 216 24% 7%;
-      --card-foreground: 214 40% 95%;
+      --card: 0 0% 10.5%;
+      --card-foreground: 0 0% 92%;
 
-      --popover: 216 24% 7%;
-      --popover-foreground: 214 40% 95%;
+      --popover: 0 0% 10.5%;
+      --popover-foreground: 0 0% 92%;
 
-      --primary: 214 100% 95%;
-      --primary-foreground: 218 40% 8%;
+      --primary: 0 0% 80%;
+      --primary-foreground: 0 0% 6%;
 
-      --secondary: 216 20% 13%;
-      --secondary-foreground: 214 40% 95%;
+      --secondary: 0 0% 11.5%;
+      --secondary-foreground: 0 0% 84%;
 
-      --muted: 216 20% 13%;
-      --muted-foreground: 214 14% 63%;
+      --muted: 0 0% 11.5%;
+      --muted-foreground: 0 0% 61%;
 
-      --accent: 216 20% 13%;
-      --accent-foreground: 216 87% 69%;
+      --accent: 0 0% 16%;
+      --accent-foreground: 0 0% 92%;
 
       --destructive: 0 62.8% 30.6%;
       --destructive-foreground: 0 0% 98%;
 
-      --border: 216 20% 16%;
-      --input: 216 20% 22%;
-      --ring: 216 87% 69%;
+      --border: 0 0% 18%;
+      --input: 0 0% 20%;
+      --ring: 0 0% 60%;
 
-      --star-0: #0f151e;
-      --star-1: #183463;
-      --star-2: #2a62bd;
-      --star-3: #6ba3f5;
-      --star-4: #e4efff;
+      --level-0: #171717;
+      --level-1: #3a3a3a;
+      --level-2: #6b6b6b;
+      --level-3: #a6a6a6;
+      --level-4: #ededed;
     }
   }
 
   @layer base {
     * {
       @apply border-border;
-    }
-    html {
-      scroll-padding-top: 3rem;
     }
     body {
       @apply bg-background text-foreground;
@@ -98,31 +95,44 @@
     summary::-webkit-details-marker {
       display: none;
     }
-    @media (prefers-reduced-motion: no-preference) {
-      html {
-        scroll-behavior: smooth;
-      }
-    }
   }
 
   @layer components {
-    /* Page-wide hairline, with a pixel where it crosses the column edges. */
+    /* Dashed line across the whole window, on the top edge of a band. */
     .rule {
       @apply relative;
     }
     .rule::before {
-      @apply pointer-events-none absolute left-1/2 top-0 h-px w-screen -translate-x-1/2 bg-border;
+      @apply pointer-events-none absolute left-1/2 top-0 h-px w-screen -translate-x-1/2;
       content: "";
+      background: repeating-linear-gradient(
+        to right,
+        hsl(var(--border)) 0 6px,
+        transparent 6px 12px
+      );
     }
-    .rule::after {
-      @apply pointer-events-none absolute -left-[3px] -right-[3px] -top-0.5 h-[5px];
-      content: "";
+    .rails {
       background:
-        linear-gradient(var(--star-2) 0 0) left / 5px 100% no-repeat,
-        linear-gradient(var(--star-2) 0 0) right / 5px 100% no-repeat;
+        repeating-linear-gradient(
+            to bottom,
+            hsl(var(--border)) 0 6px,
+            transparent 6px 12px
+          )
+          left / 1px 100% no-repeat,
+        repeating-linear-gradient(
+            to bottom,
+            hsl(var(--border)) 0 6px,
+            transparent 6px 12px
+          )
+          right / 1px 100% no-repeat;
     }
-    .link {
-      @apply text-accent-foreground underline-offset-4 hover:underline;
+    .dots {
+      background: radial-gradient(hsl(var(--border)) 1px, transparent 1.5px)
+        center / 8px 8px;
+    }
+    /* Double edge used around the photo, logos and project screens. */
+    .frame {
+      @apply rounded-[12px] border p-1;
     }
   }
 

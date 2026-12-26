@@ -1,12 +1,13 @@
 export const DATA = {
   name: "Vaiju Patil",
   url: "https://vaijutech.vercel.app",
-  role: "Software engineer in Bengaluru",
+  role: "Software Engineer",
+  location: "Bengaluru, India",
   description:
     "Software engineer in Bengaluru. I love building things and helping people.",
   summary: [
-    "I love building things and helping people. I break things, learn fast and get things done.",
-    "Away from the keyboard it's history, football and great books.",
+    "Hey, I'm Vaiju, a software engineer who loves building things and helping people. I break things, learn fast and get things done.",
+    "I'm currently interning at BroadWing Labs. Away from the keyboard it's history, football and great books.",
   ],
   avatarUrl: "/me.png",
   resumeUrl:
@@ -44,6 +45,9 @@ export const DATA = {
     github: "https://github.com/vaijaaaaa",
     linkedin: "https://www.linkedin.com/in/vaiju-patil-585555310/",
     x: "https://x.com/Vaijaaaaaaa",
+    leetcode: "https://leetcode.com/u/vaijuwalker111/",
+    codechef: "https://www.codechef.com/users/vaiju",
+    geeksforgeeks: "https://www.geeksforgeeks.org/user/vaijuwalmb33/",
   },
   experience: [
     {
@@ -52,8 +56,6 @@ export const DATA = {
       location: "Bengaluru",
       logoUrl: "/broadwinglabs.jpg",
       period: "Apr 2026 – Present",
-      current: true,
-      details: ["Shipping software."],
     },
     {
       title: "InfoTechBrains",
@@ -111,7 +113,7 @@ export const DATA = {
       technologies: ["Next.js", "TypeScript", "Redis", "PostgreSQL"],
       website: "https://sql-bench.vercel.app/",
       source: "https://github.com/vaijaaaaa/SQL-Bench",
-      image: "/sqlbench.png",
+      image: "/projects/sql-bench.webp",
     },
     {
       title: "Tru-Lens",
@@ -127,7 +129,7 @@ export const DATA = {
       ],
       website: "https://truelens-lovat.vercel.app/",
       source: "https://github.com/vaijaaaaa/TrueLens",
-      image: "/trulenss.png",
+      image: "/projects/tru-lens.webp",
     },
     {
       title: "Eco-Sort",
@@ -137,7 +139,7 @@ export const DATA = {
       technologies: ["React", "Vite", "TypeScript", "Prisma", "Tailwind CSS"],
       website: "https://ecosortbin.vercel.app/",
       source: "https://github.com/vaijaaaaa/Eco-Sort",
-      image: "/ecosort.png",
+      image: "/projects/eco-sort.webp",
     },
     {
       title: "Gossip",
@@ -157,7 +159,7 @@ export const DATA = {
       website: "https://gossip-613v.onrender.com/login",
       source:
         "https://github.com/vaijaaaaa/Gossip-A-Real-Time-Chat-Application",
-      image: "/gossipproject.png",
+      image: "/projects/gossip.webp",
     },
     {
       title: "Response AI",
@@ -167,7 +169,7 @@ export const DATA = {
       technologies: ["Next.js", "TypeScript", "Prisma", "Tailwind CSS"],
       website: "https://response-smoky.vercel.app/",
       source: "https://github.com/vaijaaaaa/Response",
-      image: "/response.png",
+      image: "/projects/response-ai.webp",
     },
     {
       title: "Space",
@@ -182,7 +184,7 @@ export const DATA = {
         "Convex",
       ],
       source: "https://github.com/vaijaaaaa/Space",
-      image: "/Spaceproject.png",
+      image: "/projects/space.webp",
     },
   ],
   hackathons: [
@@ -221,14 +223,6 @@ export const DATA = {
       location: "Bengaluru",
       period: "Apr 2024",
       details: ["LeetCode-style problems, solved in Java."],
-    },
-  ],
-  codingProfiles: [
-    { name: "LeetCode", url: "https://leetcode.com/u/vaijuwalker111/" },
-    { name: "CodeChef", url: "https://www.codechef.com/users/vaiju" },
-    {
-      name: "GeeksforGeeks",
-      url: "https://www.geeksforgeeks.org/user/vaijuwalmb33/",
     },
   ],
   reading: {

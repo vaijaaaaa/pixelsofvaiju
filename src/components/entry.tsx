@@ -8,7 +8,6 @@ export interface EntryProps {
   period: string;
   logoUrl?: string;
   href?: string;
-  current?: boolean;
   details?: string[];
   source?: string;
   defaultOpen?: boolean;
@@ -16,11 +15,11 @@ export interface EntryProps {
 
 /** One dated row. Expands when it has details; works without JavaScript. */
 export function Entry(props: EntryProps) {
-  const { details, source, defaultOpen, logoUrl } = props;
+  const { details, source, defaultOpen } = props;
 
   if (!details) {
     return (
-      <div className="flex items-start gap-3 px-4 py-4 sm:gap-4 sm:px-6">
+      <div className="flex items-center gap-3 px-3 py-3.5 pr-10">
         <Summary {...props} />
       </div>
     );
@@ -28,39 +27,32 @@ export function Entry(props: EntryProps) {
 
   return (
     <details className="entry group" open={defaultOpen}>
-      <summary className="flex cursor-pointer items-start gap-3 px-4 py-4 transition-colors hover:bg-card sm:gap-4 sm:px-6">
+      <summary className="relative m-1 flex cursor-pointer items-center gap-3 rounded-md px-2 py-2.5 pr-9 transition-colors hover:bg-card">
         <Summary {...props} />
         <ChevronDown
           aria-hidden="true"
-          className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+          className="absolute right-2 top-3.5 size-4 text-muted-foreground transition-transform group-open:rotate-180"
         />
       </summary>
-      <div
-        className={
-          logoUrl
-            ? "space-y-2 px-4 pb-5 pl-[4.25rem] sm:px-6 sm:pl-20"
-            : "space-y-2 px-4 pb-5 sm:px-6"
-        }
-      >
+      <ul className="list-disc space-y-1.5 pb-4 pl-7 pr-4 pt-1 text-[15px] leading-6 text-foreground/85 marker:text-muted-foreground">
         {details.map((line) => (
-          <p
-            key={line}
-            className="max-w-[65ch] text-pretty text-sm leading-relaxed text-muted-foreground"
-          >
+          <li key={line}>
             {line}
-          </p>
+          </li>
         ))}
         {source && (
-          <a
-            href={source}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link inline-block text-sm"
-          >
-            Source
-          </a>
+          <li>
+            <a
+              href={source}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              Source code
+            </a>
+          </li>
         )}
-      </div>
+      </ul>
     </details>
   );
 }
@@ -72,22 +64,23 @@ function Summary({
   period,
   logoUrl,
   href,
-  current,
 }: EntryProps) {
   return (
     <>
       {logoUrl && (
-        <Image
-          src={logoUrl}
-          alt=""
-          width={40}
-          height={40}
-          className="size-10 shrink-0 rounded-md border bg-white object-contain"
-        />
+        <span className="shrink-0 self-start rounded-[10px] border p-0.5">
+          <Image
+            src={logoUrl}
+            alt=""
+            width={40}
+            height={40}
+            className="size-10 rounded-[7px] bg-white object-contain"
+          />
+        </span>
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-x-4 sm:flex-row sm:justify-between">
         <div className="min-w-0">
-          <h3 className="flex flex-wrap items-center gap-x-2 font-semibold">
+          <h3 className="text-[17px] font-bold leading-6">
             {href ? (
               <a
                 href={href}
@@ -100,20 +93,13 @@ function Summary({
             ) : (
               title
             )}
-            {current && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-foreground">
-                <span className="size-1.5 bg-current" />
-                Current
-              </span>
-            )}
           </h3>
           <p className="text-sm text-muted-foreground">{subtitle}</p>
         </div>
-        <p className="shrink-0 text-sm tabular-nums text-muted-foreground sm:text-right">
-          {period}
-          <span className="sm:hidden">, </span>
-          <span className="sm:block">{location}</span>
-        </p>
+        <div className="shrink-0 text-sm sm:text-right">
+          <p className="font-medium tabular-nums leading-6">{period}</p>
+          <p className="hidden text-muted-foreground sm:block">{location}</p>
+        </div>
       </div>
     </>
   );

@@ -13,10 +13,11 @@ export function ModeToggle() {
       type="button"
       size="icon"
       aria-label="Switch between light and dark"
+      className="size-8 rounded-md text-muted-foreground"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
-      <SunIcon className="h-[1.2rem] w-[1.2rem] dark:hidden" />
-      <MoonIcon className="hidden h-[1.2rem] w-[1.2rem] dark:block" />
+      <SunIcon className="size-4 dark:hidden" />
+      <MoonIcon className="hidden size-4 dark:block" />
     </Button>
   );
 }

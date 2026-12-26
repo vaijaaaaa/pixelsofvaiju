@@ -8,8 +8,8 @@ const GitHubCalendar = dynamic(
   { ssr: false },
 );
 
-// The star ramp from globals.css; the variables switch with the theme.
-const RAMP = [0, 1, 2, 3, 4].map((n) => `var(--star-${n})`);
+// Greys from globals.css; the variables switch with the theme.
+const RAMP = [0, 1, 2, 3, 4].map((n) => `var(--level-${n})`);
 
 function formatTooltip(count: number, date: string) {
   const label = count === 1 ? "contribution" : "contributions";
@@ -28,8 +28,8 @@ export function GithubHeatmap({ username }: { username: string }) {
       <GitHubCalendar
         username={username}
         blockSize={10}
-        blockMargin={2.35}
-        blockRadius={0}
+        blockMargin={2.5}
+        blockRadius={2}
         fontSize={12}
         errorMessage="GitHub activity could not be loaded. See the GitHub profile instead."
         tooltips={{

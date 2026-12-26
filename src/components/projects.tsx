@@ -1,8 +1,8 @@
 "use client";
 
-import { TECH_ICONS } from "@/components/tech";
 import { Button } from "@/components/ui/button";
 import type { Project } from "@/data/resume";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -14,21 +14,27 @@ export function Projects({ projects }: { projects: Project[] }) {
 
   return (
     <>
-      <ul className="grid gap-px bg-border sm:grid-cols-2">
-        {shown.map((project) => (
-          <li key={project.title} className="bg-background">
-            <ProjectCell project={project} />
+      <ul className="grid sm:grid-cols-2">
+        {shown.map((project, i) => (
+          <li
+            key={project.title}
+            className={`border-dashed ${i > 0 ? "border-t" : ""} ${
+              i === 1 ? "sm:border-t-0" : ""
+            } sm:odd:border-r`}
+          >
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>
       {projects.length > FIRST && (
-        <div className="flex justify-center border-t py-4">
+        <div className="rule flex justify-center py-3">
           <Button
-            variant="outline"
+            size="sm"
             aria-expanded={all}
             onClick={() => setAll(!all)}
+            className="text-sm"
           >
-            {all ? "Show fewer projects" : `Show all ${projects.length} projects`}
+            {all ? "Show less" : "View all"}
           </Button>
         </div>
       )}
@@ -36,72 +42,81 @@ export function Projects({ projects }: { projects: Project[] }) {
   );
 }
 
-function ProjectCell({ project }: { project: Project }) {
-  const { title, year, description, technologies, website, source, image } =
-    project;
+function ProjectCard({ project }: { project: Project }) {
+  const { title, description, technologies, website, source, image } = project;
 
   return (
-    <article className="flex h-full flex-col p-4 sm:p-6">
+    <article className="group flex h-full flex-col p-3">
       <a
         href={website ?? source}
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block aspect-[16/10] overflow-hidden rounded-md border"
+        className="frame block"
       >
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes="(min-width: 768px) 310px, (min-width: 640px) 45vw, 90vw"
-          className="object-cover object-top"
-        />
-      </a>
-      <div className="mt-4 flex items-baseline justify-between gap-4">
-        <h3 className="font-semibold">{title}</h3>
-        <span className="text-sm tabular-nums text-muted-foreground">
-          {year}
+        <span className="block overflow-hidden rounded-lg bg-card px-5 pt-9">
+          <span className="relative block aspect-[2.2] overflow-hidden rounded-t-lg border border-b-0 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5">
+            <Image
+              src={image}
+              alt=""
+              fill
+              sizes="(min-width: 640px) 290px, 85vw"
+              className="object-cover object-top"
+            />
+          </span>
         </span>
-      </div>
-      <p className="mt-1 text-pretty text-sm leading-relaxed text-muted-foreground">
-        {description}
-      </p>
-      <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-        <ul className="flex flex-wrap gap-1.5 text-muted-foreground">
-          {technologies.map((name) => {
-            const Icon = TECH_ICONS[name];
-            return (
-              <li key={name} title={name}>
-                <Icon aria-hidden="true" className="size-4" />
-                <span className="sr-only">{name}</span>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="flex shrink-0 gap-3 text-sm">
+      </a>
+      <div className="flex flex-1 flex-col px-1.5 pt-2.5">
+        <div className="flex items-center justify-between gap-4">
+          <h3 className="text-[17px] font-bold">{title}</h3>
           {website && (
-            <a
-              href={website}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${title} website`}
-              className="link"
-            >
-              Website
-            </a>
+            <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+              <span className="size-1.5 rounded-full bg-green-600 dark:bg-green-500" />
+              Live
+            </span>
           )}
-          <a
-            href={source}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${title} source code`}
-            className="link"
-          >
-            Source
-          </a>
+        </div>
+        <p className="mt-0.5 text-pretty text-sm text-muted-foreground">
+          {description}
+        </p>
+        <p className="mt-2 text-pretty text-[13px] leading-5 text-foreground/80">
+          {technologies.join(", ")}
+        </p>
+        <div className="mt-auto flex gap-5 pt-2 text-sm">
+          {website && (
+            <ProjectLink href={website} label={`View ${title}`}>
+              View project
+            </ProjectLink>
+          )}
+          <ProjectLink href={source} label={`${title} source code`}>
+            Source code
+          </ProjectLink>
         </div>
       </div>
     </article>
+  );
+}
+
+function ProjectLink({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
+    >
+      {children}
+      <ArrowUpRight aria-hidden="true" className="size-3.5" />
+    </a>
   );
 }
