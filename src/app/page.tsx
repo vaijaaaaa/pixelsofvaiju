@@ -101,7 +101,7 @@ export default function Page() {
             <p key={line}>{line}</p>
           ))}
         </div>
-        <ContactButtons className="mt-5" />
+        <ContactButtons />
         <ul className="mt-5 flex flex-wrap gap-2">
           {socials.map(({ name, url, icon: Icon, brand }) => (
             <li key={name}>
@@ -180,19 +180,21 @@ export default function Page() {
 
       <Section id="contact" title="Contact" className="px-3 py-5">
         <p className="text-pretty text-foreground/90">
-          Want to chat? Send me a direct question on X, book a call or email
-          me, and I&apos;ll reply when I can.
+          Want to chat? Send me a direct question on{" "}
+          <TextLink href={contact.x}>X</TextLink>,{" "}
+          <TextLink href={contact.call}>book a call</TextLink> or{" "}
+          <TextLink href={`mailto:${contact.email}`}>email me</TextLink>, and
+          I&apos;ll reply when I can.
         </p>
-        <ContactButtons className="mt-5" />
       </Section>
       <div className="rule" />
     </main>
   );
 }
 
-function ContactButtons({ className }: { className: string }) {
+function ContactButtons() {
   return (
-    <div className={`flex flex-wrap gap-2 ${className}`}>
+    <div className="mt-5 flex flex-wrap gap-2">
       <Button asChild size="sm" className="gap-1.5 text-sm">
         <a href={contact.call} target="_blank" rel="noopener noreferrer">
           <CalendarDays aria-hidden="true" className="size-4" />
@@ -206,6 +208,19 @@ function ContactButtons({ className }: { className: string }) {
         </a>
       </Button>
     </div>
+  );
+}
+
+function TextLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      href={href}
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel="noopener noreferrer"
+      className="font-medium underline underline-offset-4 hover:text-foreground"
+    >
+      {children}
+    </a>
   );
 }
 
