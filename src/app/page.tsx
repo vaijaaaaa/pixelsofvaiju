@@ -1,16 +1,21 @@
-import { Banner } from "@/components/banner";
 import { Entry, type EntryProps } from "@/components/entry";
 import { GithubHeatmap } from "@/components/github-heatmap";
 import { Icons } from "@/components/icons";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Projects } from "@/components/projects";
+import { RecentFilms } from "@/components/recent-films";
 import { Section } from "@/components/section";
 import { Skills } from "@/components/skills";
 import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 import { CalendarDays, FileText, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
-import { SiCodechef, SiGeeksforgeeks, SiLeetcode } from "react-icons/si";
+import {
+  SiCodechef,
+  SiGeeksforgeeks,
+  SiLeetcode,
+  SiLetterboxd,
+} from "react-icons/si";
 
 const { contact, reading } = DATA;
 
@@ -52,14 +57,18 @@ const socials = [
     icon: SiGeeksforgeeks,
     brand: "[--brand:#2f8d46] dark:[--brand:#3fb862]",
   },
+  {
+    name: "Letterboxd",
+    url: `https://letterboxd.com/${DATA.letterboxd.username}/`,
+    icon: SiLetterboxd,
+    brand: "[--brand:#00802f] dark:[--brand:#00e054]",
+  },
 ];
 
 export default function Page() {
   return (
     <main>
-      <div className="p-3">
-        <Banner />
-      </div>
+      <RecentFilms {...DATA.letterboxd} />
 
       <header className="rule flex gap-3 p-3">
         <div className="frame shrink-0 self-start">
