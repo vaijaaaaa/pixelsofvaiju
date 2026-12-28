@@ -1,4 +1,4 @@
-import { ArrowUpRight, Heart, Repeat2 } from "lucide-react";
+import { Heart, Repeat2 } from "lucide-react";
 import Image from "next/image";
 
 interface Film {
@@ -73,29 +73,13 @@ export async function RecentFilms({
   const films = await getFilms(username);
 
   return (
-    <section aria-labelledby="films" className="py-3">
-      <div className="flex items-start justify-between gap-4 px-3">
-        <div>
-          <h2 id="films" className="text-lg font-bold leading-6">
-            Recently watched
-          </h2>
-          <p className="text-pretty text-sm text-muted-foreground">{bio}</p>
-        </div>
-        <a
-          href={`https://letterboxd.com/${username}/`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1 text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Letterboxd
-          <ArrowUpRight aria-hidden="true" className="size-3.5" />
-        </a>
-      </div>
+    <>
+      <p className="text-pretty px-3 text-sm text-muted-foreground">{bio}</p>
       {films?.length ? (
-        <ul className="films mt-3 flex gap-3 overflow-x-auto px-3 pb-2">
-          {films.slice(0, 10).map((film, i) => (
+        <ul className="films relative mt-3 flex gap-3 overflow-x-auto px-3 pb-2">
+          {films.slice(0, 10).map((film) => (
             <li key={film.url} className="w-[116px] shrink-0">
-              <FilmCard film={film} priority={i < 3} />
+              <FilmCard film={film} />
             </li>
           ))}
         </ul>
@@ -106,11 +90,11 @@ export async function RecentFilms({
             : "Films could not be loaded. See the Letterboxd profile instead."}
         </p>
       )}
-    </section>
+    </>
   );
 }
 
-function FilmCard({ film, priority }: { film: Film; priority: boolean }) {
+function FilmCard({ film }: { film: Film }) {
   const { title, year, url, poster, watched, rating, liked, rewatch } = film;
   const date = new Date(watched).toLocaleDateString("en-GB", {
     day: "numeric",
@@ -132,7 +116,6 @@ function FilmCard({ film, priority }: { film: Film; priority: boolean }) {
             alt=""
             width={116}
             height={174}
-            priority={priority}
             className="h-full w-full object-cover transition-opacity group-hover:opacity-80"
           />
         )}

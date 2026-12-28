@@ -10,7 +10,7 @@ export function Section({
 }: {
   id: string;
   title: string;
-  note?: string;
+  note?: React.ReactNode;
   className?: string;
   children: React.ReactNode;
 }) {
