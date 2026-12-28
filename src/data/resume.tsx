@@ -14,7 +14,7 @@ export const DATA = {
     bio: "Fantasizing myself as a protagonist in Wes Anderson movies",
   },
   // A Spotify playlist, album or track link. The Songs section stays hidden while empty.
-  spotify: "",
+  spotify: "https://open.spotify.com/album/3B61kSKTxlY36cYgzvf3cP",
   avatarUrl: "/me.webp",
   resumeUrl:
     "https://drive.google.com/file/d/1-wERbBDSRoxd4ZukJ5nx6fL_MKevszAJ/view?usp=sharing",
