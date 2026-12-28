@@ -13,6 +13,8 @@ export const DATA = {
     username: "vaijaaaa",
     bio: "Fantasizing myself as a protagonist in Wes Anderson movies",
   },
+  // A Spotify playlist, album or track link. The Songs section stays hidden while empty.
+  spotify: "",
   avatarUrl: "/me.webp",
   resumeUrl:
     "https://drive.google.com/file/d/1-wERbBDSRoxd4ZukJ5nx6fL_MKevszAJ/view?usp=sharing",

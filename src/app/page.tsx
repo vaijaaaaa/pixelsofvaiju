@@ -1,3 +1,4 @@
+import { Banner } from "@/components/banner";
 import { Entry, type EntryProps } from "@/components/entry";
 import { GithubHeatmap } from "@/components/github-heatmap";
 import { Icons } from "@/components/icons";
@@ -6,9 +7,16 @@ import { Projects } from "@/components/projects";
 import { RecentFilms } from "@/components/recent-films";
 import { Section } from "@/components/section";
 import { Skills } from "@/components/skills";
+import { Songs } from "@/components/songs";
 import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
-import { CalendarDays, FileText, Mail, MapPin } from "lucide-react";
+import {
+  ArrowUpRight,
+  CalendarDays,
+  FileText,
+  Mail,
+  MapPin,
+} from "lucide-react";
 import Image from "next/image";
 import {
   SiCodechef,
@@ -68,7 +76,7 @@ const socials = [
 export default function Page() {
   return (
     <main>
-      <RecentFilms {...DATA.letterboxd} />
+      <Banner />
 
       <header className="rule flex gap-3 p-3">
         <div className="frame shrink-0 self-start">
@@ -160,6 +168,32 @@ export default function Page() {
         <Entries items={DATA.education} />
       </Section>
 
+      <Section
+        id="movies"
+        title="Movies"
+        note={
+          <NoteLink
+            href={`https://letterboxd.com/${DATA.letterboxd.username}/`}
+          >
+            Letterboxd
+          </NoteLink>
+        }
+        className="py-3"
+      >
+        <RecentFilms {...DATA.letterboxd} />
+      </Section>
+
+      {DATA.spotify && (
+        <Section
+          id="songs"
+          title="Songs"
+          note={<NoteLink href={DATA.spotify}>Spotify</NoteLink>}
+          className="p-3"
+        >
+          <Songs url={DATA.spotify} />
+        </Section>
+      )}
+
       <Section id="reading" title="Currently reading">
         <a
           href={reading.url}
@@ -218,6 +252,20 @@ function ContactButtons() {
         </a>
       </Button>
     </div>
+  );
+}
+
+function NoteLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+    >
+      {children}
+      <ArrowUpRight aria-hidden="true" className="size-3.5" />
+    </a>
   );
 }
 
