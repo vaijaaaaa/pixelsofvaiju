@@ -128,6 +128,20 @@ export const DATA = {
       image: "/projects/sql-bench.webp",
     },
     {
+      title: "Tally MCP Server",
+      year: "2026",
+      description:
+        "Lets AI assistants like Claude read live TallyPrime accounts, pull reports, and create ledgers and vouchers.",
+      technologies: [
+        "TypeScript",
+        "Node.js",
+        "Model Context Protocol",
+        "PGLite",
+      ],
+      source: "https://github.com/vaijaaaaa/Tally-MCP-Server",
+      image: "/projects/tally-mcp.webp",
+    },
+    {
       title: "TrueLens",
       year: "2025",
       description:
