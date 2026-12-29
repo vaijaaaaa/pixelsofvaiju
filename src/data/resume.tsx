@@ -61,6 +61,7 @@ export const DATA = {
       current: true,
       subtitle: "Software Engineer",
       location: "Bengaluru",
+      href: "https://domventas.com/",
       logoUrl: "/domventas.png",
       period: "Apr 2026 – Present",
       details: [
@@ -69,8 +70,9 @@ export const DATA = {
     },
     {
       title: "InfoTechBrains",
-      subtitle: "Software Engineer Intern",
+      subtitle: "Full Stack Developer Intern",
       location: "Remote",
+      href: "https://infotechbrains.com/",
       logoUrl: "/infotechbrains_logo.jpeg",
       period: "Aug 2025 – Jan 2026",
       details: [
@@ -107,7 +109,7 @@ export const DATA = {
   education: [
     {
       title: "Cambridge Institute of Technology",
-      subtitle: "B.E. in Computer Science Engineering",
+      subtitle: "B.E. in Computer Science and Engineering",
       location: "Bengaluru",
       href: "https://engg.cambridge.edu.in/",
       logoUrl: "/cit.png",
@@ -126,7 +128,7 @@ export const DATA = {
       image: "/projects/sql-bench.webp",
     },
     {
-      title: "Tru-Lens",
+      title: "TrueLens",
       year: "2025",
       description:
         "A browser extension that flags misinformation and political bias in news articles, and checks claims against trusted fact-checkers.",
