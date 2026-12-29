@@ -188,16 +188,6 @@ export const DATA = {
       image: "/projects/gossip.webp",
     },
     {
-      title: "Response AI",
-      year: "2025",
-      description:
-        "Rewrites stiff AI-generated text into natural, conversational writing for job applications, discussions and posts.",
-      technologies: ["Next.js", "TypeScript", "Prisma", "Tailwind CSS"],
-      website: "https://response-smoky.vercel.app/",
-      source: "https://github.com/vaijaaaaa/Response",
-      image: "/projects/response-ai.webp",
-    },
-    {
       title: "Space",
       year: "2025",
       description:
