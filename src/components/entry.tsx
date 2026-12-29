@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 
 export interface EntryProps {
@@ -104,9 +104,13 @@ function Summary({
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline-offset-4 hover:underline"
+                className="group/link underline-offset-4 hover:underline"
               >
                 {title}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="ml-0.5 inline size-4 align-[-2px] text-muted-foreground transition-colors group-hover/link:text-foreground"
+                />
               </a>
             ) : (
               title

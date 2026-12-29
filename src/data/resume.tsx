@@ -17,7 +17,7 @@ export const DATA = {
   spotify: "https://open.spotify.com/album/3B61kSKTxlY36cYgzvf3cP",
   avatarUrl: "/me.webp",
   resumeUrl:
-    "https://drive.google.com/file/d/1-wERbBDSRoxd4ZukJ5nx6fL_MKevszAJ/view?usp=sharing",
+    "https://drive.google.com/file/d/10zq3-QJA3pQyJKMRVEUT4TqGUBvLP9_W/view?usp=sharing",
   skills: [
     "React",
     "Next.js",
@@ -61,6 +61,7 @@ export const DATA = {
       current: true,
       subtitle: "Software Engineer",
       location: "Bengaluru",
+      href: "https://domventas.com/",
       logoUrl: "/domventas.png",
       period: "Apr 2026 – Present",
       details: [
@@ -69,8 +70,9 @@ export const DATA = {
     },
     {
       title: "InfoTechBrains",
-      subtitle: "Software Engineer Intern",
+      subtitle: "Full Stack Developer Intern",
       location: "Remote",
+      href: "https://infotechbrains.com/",
       logoUrl: "/infotechbrains_logo.jpeg",
       period: "Aug 2025 – Jan 2026",
       details: [
@@ -107,7 +109,7 @@ export const DATA = {
   education: [
     {
       title: "Cambridge Institute of Technology",
-      subtitle: "B.E. in Computer Science Engineering",
+      subtitle: "B.E. in Computer Science and Engineering",
       location: "Bengaluru",
       href: "https://engg.cambridge.edu.in/",
       logoUrl: "/cit.png",
@@ -126,7 +128,21 @@ export const DATA = {
       image: "/projects/sql-bench.webp",
     },
     {
-      title: "Tru-Lens",
+      title: "Tally MCP Server",
+      year: "2026",
+      description:
+        "Lets AI assistants like Claude read live TallyPrime accounts, pull reports, and create ledgers and vouchers.",
+      technologies: [
+        "TypeScript",
+        "Node.js",
+        "Model Context Protocol",
+        "PGLite",
+      ],
+      source: "https://github.com/vaijaaaaa/Tally-MCP-Server",
+      image: "/projects/tally-mcp.webp",
+    },
+    {
+      title: "TrueLens",
       year: "2025",
       description:
         "A browser extension that flags misinformation and political bias in news articles, and checks claims against trusted fact-checkers.",
@@ -170,16 +186,6 @@ export const DATA = {
       source:
         "https://github.com/vaijaaaaa/Gossip-A-Real-Time-Chat-Application",
       image: "/projects/gossip.webp",
-    },
-    {
-      title: "Response AI",
-      year: "2025",
-      description:
-        "Rewrites stiff AI-generated text into natural, conversational writing for job applications, discussions and posts.",
-      technologies: ["Next.js", "TypeScript", "Prisma", "Tailwind CSS"],
-      website: "https://response-smoky.vercel.app/",
-      source: "https://github.com/vaijaaaaa/Response",
-      image: "/projects/response-ai.webp",
     },
     {
       title: "Space",
