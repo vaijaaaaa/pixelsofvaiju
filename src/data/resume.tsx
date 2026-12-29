@@ -17,7 +17,7 @@ export const DATA = {
   spotify: "https://open.spotify.com/album/3B61kSKTxlY36cYgzvf3cP",
   avatarUrl: "/me.webp",
   resumeUrl:
-    "https://drive.google.com/file/d/1-wERbBDSRoxd4ZukJ5nx6fL_MKevszAJ/view?usp=sharing",
+    "https://drive.google.com/file/d/10zq3-QJA3pQyJKMRVEUT4TqGUBvLP9_W/view?usp=sharing",
   skills: [
     "React",
     "Next.js",
